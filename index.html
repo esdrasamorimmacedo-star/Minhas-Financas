@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Minhas Finanças">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<meta name="color-scheme" content="light dark">
+<title>Minhas Finanças</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--tx:#1b2330;--mu:#667085;--bd:#e3e7ee;--ac:#2563eb;--ok:#15803d;--wa:#b45309;--bad:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e131a;--card:#171f2a;--tx:#e8ecf2;--mu:#9aa4b5;--bd:#283241;--ac:#6ea0ff;--ok:#4ade80;--wa:#fbbf24;--bad:#f87171}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e131a;--card:#171f2a;--tx:#e8ecf2;--mu:#9aa4b5;--bd:#283241;--ac:#6ea0ff;--ok:#4ade80;--wa:#fbbf24;--bad:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:22px;margin:4px 0 2px}
+.mu{color:var(--mu);font-size:12.5px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.bars{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
+.bc{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;font-size:12px;opacity:.6;cursor:pointer}
+.bc.on{opacity:1;font-weight:600}.bc i{display:block;width:70%;border-radius:6px 6px 2px 2px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;background:var(--bg)}
+.tabs button{flex:0 0 auto;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:999px;font:inherit}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.big{font-size:30px;font-weight:700;margin:4px 0}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid currentColor}
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-top:10px}.r3 b{display:block}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+.it{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--bd);cursor:pointer}.it:last-child{border:0}
+.it input{width:22px;height:22px;accent-color:var(--ok);flex:none}
+.d{width:26px;color:var(--mu);font-size:13px;flex:none}.n{flex:1;min-width:0}.n small{display:block;color:var(--mu);font-size:12px}
+.v{font-weight:600;white-space:nowrap}.pos{color:var(--ok)}
+.it.dn .n,.it.dn .v{opacity:.45;text-decoration:line-through}
+button.ad{width:100%;padding:12px;border-radius:12px;border:1px dashed var(--mu);background:transparent;color:var(--tx);font:inherit;margin:4px 0 8px}
+label{display:block;margin-top:10px}label.t{display:flex;gap:8px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--ac)}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-size:16px}
+#sh{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20}#sh.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:520px;margin:0 auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.btns{display:flex;gap:8px;margin-top:14px}.btns button{flex:1;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}.btns .p{background:var(--ac);border-color:var(--ac);color:#fff}.btns .x{color:var(--bad)}
+ul{margin:6px 0 0;padding-left:18px}textarea{margin-top:8px}
+.hb{font-size:40px;font-weight:800;line-height:1.1;margin:4px 0}#hero{border-width:2px}#fk{flex:1.8}</style></head><body><main>
+<h1>Minhas Finanças</h1>
+<div class="mu">Cronograma nov/26 a jun/27 · toque num lançamento para editar · alterações ficam salvas neste aparelho</div>
+<div class="c" id="hero"></div>
+<div class="c" id="ov"></div>
+<div class="c"><b>Cenários</b>
+<label>Uber realizado: <b id="up"></b><input type="range" id="ur" min="0" max="100" step="5"></label>
+<label class="t"><input type="checkbox" id="lz"> Incluir lazer (jantar + café)</label>
+<label class="t"><input type="checkbox" id="rs"> Incluir reserva do IPTU</label>
+<label class="t"><input type="checkbox" id="ps"> Incluir compras possíveis (Itaú 5×, Prime Gourmet 12×)</label>
+<label>Saldo inicial de novembro (R$)<input type="number" id="s0" inputmode="decimal"></label>
+<label>Reserva mínima a manter (R$)<input type="number" id="mn" inputmode="decimal"></label>
+<label>Proteger para o mês seguinte<select id="pt"><option value="ini">Contas do início do próximo mês (até o salário)</option><option value="adv">O adiantamento inteiro</option><option value="no">Nada</option></select></label></div>
+<div class="tabs" id="tb"></div>
+<div class="c" id="sm"></div>
+<div class="c" id="ls" style="padding:6px 14px"></div>
+<button class="ad" id="add">+ Adicionar lançamento</button>
+<div class="c mu"><b style="color:var(--tx)">Premissas</b><ul>
+<li>Academia (R$ 100) e Spotify Duo (R$ 31,90) são cobrados no cartão Inter, dia 10. A fatura de novembro já os inclui; de dezembro em diante foram somados à projeção do Inter.</li>
+<li>R$ 600 de alimentação: em novembro já estão nas faturas; de dezembro em diante entram à parte.</li>
+<li>Salário e adiantamento em fim de semana ou feriado (20/11 é feriado) foram antecipados; confirme com o RH.</li>
+<li>Cartões: projeção informada por você até jun/27 (Itaú só em dezembro). Compras possíveis ficam desligadas até você ligar.</li>
+<li>IPVA: estimativa de 4% sobre cerca de R$ 41 mil (FIPE), em 3 parcelas; calendário 2027 ainda não divulgado e a alíquota pode mudar.</li>
+<li>13º está reservado para a viagem e não entra aqui.</li><li>Lazer e compras possíveis com data já passada e sem marcação contam como “não aconteceu” e o valor volta para o saldo. Se aconteceu, marque o item. Para qualquer outro item, toque nele e use “Não aconteceu”.</li><li>Uber recebido depois da virada do mês: selecione o mês em que o trabalho foi realizado e registre o recebimento nele (por exemplo, um repasse recebido em 01/12 referente a novembro deve ser lançado em novembro). Assim, ele atualiza o realizado da meta daquele mês e o saldo é carregado para os meses seguintes. O dia informado é uma referência dentro do mês selecionado.</li><li>Quanto ainda posso gastar = saldo hoje + salário a receber − o que falta pagar − reserva mínima − o que está protegido para o mês seguinte. O Uber previsto entra no saldo projetado enquanto o mês está em andamento; no valor disponível para gastar, só entram os recebimentos registrados. Ao encerrar o mês, a parte da meta que não foi registrada como recebida deixa de compor o saldo projetado. Registre os recebimentos de Uber e marque como pago o que já saiu para manter os números exatos.</li></ul></div>
+<div class="c"><b>Backup</b><div class="mu">Gere e copie o backup, e guarde no app Notas ou envie para você por e-mail. Para restaurar, cole o texto na caixa e toque em Restaurar.</div>
+<textarea id="bk" rows="4" placeholder="O backup aparece aqui"></textarea>
+<div class="btns"><button id="bc" class="p">Gerar e copiar</button><button id="br">Restaurar do texto</button></div><div class="mu" id="bm" style="margin-top:8px"></div></div>
+<button class="ad" id="rst">Restaurar plano original</button>
+</main>
+<div id="sh"><div class="sheet">
+<label style="margin:0">Descrição<input type="text" id="fn"></label>
+<label>Tipo<select id="ft"><option value="in">Entrada</option><option value="uber">Uber (entrada)</option><option value="fixa">Despesa fixa</option><option value="cartao">Cartão</option><option value="vida">Lazer</option><option value="reserva">Reserva</option><option value="imp">Imposto</option><option value="avulso">Gasto avulso</option><option value="urec">Uber recebido (entrada)</option></select></label>
+<label>Valor (R$)<input type="number" id="fa" inputmode="decimal" step="0.01"></label>
+<label>Dia de referência no mês<input type="number" id="fd" inputmode="numeric" min="1" max="31"></label><div class="mu" style="margin-top:5px">Se o Uber foi recebido após a virada do mês, selecione o mês em que trabalhou antes de registrar o valor.</div>
+<div class="btns"><button id="fx" class="x">Excluir</button><button id="fk">Não aconteceu</button><button id="fc">Cancelar</button><button id="fo" class="p">Salvar</button></div>
+</div></div>
+<script>
+const K='mf-v2',MN=['2026-11','2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06'],LS=['Nov','Dez','Jan','Fev','Mar','Abr','Mai','Jun'];const NM=['Novembro','Dezembro','Janeiro','Fevereiro','Março','Abril','Maio','Junho'];
+const SAL={'2026-11':9,'2026-12':7,'2027-01':8,'2027-02':5,'2027-03':5,'2027-04':7,'2027-05':7,'2027-06':7},ADV={'2026-11':20,'2026-12':18,'2027-01':20,'2027-02':19,'2027-03':19,'2027-04':20,'2027-05':20,'2027-06':18};
+const TG={in:'Entrada',uber:'Uber',fixa:'Fixa',cartao:'Cartão',vida:'Lazer',reserva:'Reserva',imp:'Imposto',poss:'Possível',avulso:'Gasto avulso',urec:'Uber recebido'};
+const $=i=>document.getElementById(i),R=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),R0=n=>Math.round(n).toLocaleString('pt-BR');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function seed(){let id=0,L=[];const A=(m,d,n,a,t)=>L.push({id:++id,m,d,n,a,t,ok:false});
+const IN=[1290,1144.82,1144.82,402.8,402.8,230,230,230],NU=[1185,721.49,555.84,200.85,200.85,200.85,99.2,99.2],IT=[828.33,18.25,0,0,0,0,0,0];
+MN.forEach((m,k)=>{const no=k==0;
+A(m,2,'Plano de saúde + Disney+',-377.36,'fixa');A(m,10,'Água + luz',-320,'fixa');A(m,20,'Seguro + internet + celular',-300,'fixa');A(m,26,'Prestação da casa',-1912,'fixa');
+A(m,SAL[m],'Salário (5º dia útil)',2100,'in');A(m,ADV[m],'Adiantamento',1920,'in');
+A(m,30,no?'Uber líquido (15 a 30/11)':'Uber líquido (estimativa)',no?800:k==1?1680:1600,'uber');
+A(m,10,no?'Inter (já inclui academia e Spotify)':'Inter (sem academia e Spotify)',-IN[k],'cartao');A(m,16,'Nubank',-NU[k],'cartao');if(IT[k])A(m,28,'Itaú',-IT[k],'cartao');
+if(!no){A(m,10,'Academia (cartão Inter)',-100,'fixa');A(m,10,'Spotify Duo (cartão Inter)',-31.9,'fixa');A(m,15,'Alimentação adicional (cartão)',-600,'fixa');A(m,28,'Reserva IPTU (R$ 1.200/ano)',-100,'reserva')}
+A(m,no?8:12,no?'Jantar: aniversário de casamento':'Jantar fora',-400,'vida');A(m,no?22:19,'Café fora',-100,'vida');
+if(k==1)A(m,24,'Natal e presentes (defina)',0,'vida');if(k==5)A(m,28,'Aniversário da Alessandra (defina)',0,'vida');if(k==7)A(m,12,'Dia dos Namorados (defina)',0,'vida');
+if(k>2&&k<6)A(m,10,'IPVA '+(k-2)+'/3 (estimativa)',-545.52,'imp');
+if(k>0&&k<6)A(m,28,'Itaú: compra 5× (possível) '+k+'/5',-496.78,'poss');if(k>1)A(m,16,'Prime Gourmet 12× (possível) '+(k-1)+'/12',-16.67,'poss')});
+return L}
+function seedOld(){let id=0,L=[];const A=(m,d,n,a,t)=>L.push({id:++id,m,d,n,a,t,ok:false});
+MN.forEach((m,k)=>{const no=k==0,de=k==1;
+A(m,2,'Plano de saúde + Disney+',-377.36,'fixa');A(m,5,'Academia',-100,'fixa');A(m,10,'Água + luz',-320,'fixa');A(m,20,'Seguro + internet + celular',-300,'fixa');A(m,26,'Prestação da casa',-1912,'fixa');
+A(m,SAL[m],'Salário (5º dia útil)',2100,'in');A(m,ADV[m],'Adiantamento',1920,'in');
+A(m,30,no?'Uber líquido (15 a 30/11)':'Uber líquido (estimativa)',no?800:de?1680:1600,'uber');
+if(no){A(m,10,'Inter',-1290,'cartao');A(m,16,'Nubank',-1185,'cartao');A(m,28,'Itaú',-828.33,'cartao')}
+else if(de){A(m,10,'Inter',-1150,'cartao');A(m,16,'Nubank',-722,'cartao');A(m,28,'Itaú (18 + oficina 500)',-518,'cartao')}
+else A(m,10,'Faturas de cartão (a confirmar)',0,'cartao');
+if(!no)A(m,15,'Alimentação adicional (cartão)',-600,'fixa');
+A(m,no?8:12,no?'Jantar: aniversário de casamento':'Jantar fora',-400,'vida');A(m,no?22:19,'Café fora',-100,'vida');
+if(de)A(m,24,'Natal e presentes (defina)',0,'vida');
+if(!no)A(m,28,'Reserva IPTU (R$ 1.200/ano)',-100,'reserva');
+if(k>2)A(m,10,'IPVA '+(k-2)+'/3 (estimativa)',-545.52,'imp');});
+return L}
+const NOW=new Date(),MI=NOW.getFullYear()+'-'+String(NOW.getMonth()+1).padStart(2,'0');let S,cur=Math.max(0,MN.indexOf(MI)),E=null,rc=0;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!S.items)S={start:2700,uber:100,lazer:true,res:true,poss:false,min:1000,items:seed()};if(S.min==null)S.min=1000;const fix=()=>{if(!S.prot)S.prot='ini';S.items.forEach(i=>{if(i.nx==null)i.nx=i.t=='in'&&/adiantamento/i.test(i.n)})};fix();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const rcv=m=>S.items.filter(x=>x.m==m&&x.t=='urec').reduce((a,x)=>a+x.a,0),skp=i=>i.sk||(i.t=='uber'&&i.m<MI)||((i.t=='vida'||i.t=='poss')&&!i.ok&&(i.m<MI||(i.m==MI&&i.d<NOW.getDate()))),eff=i=>skp(i)?0:i.t=='uber'?Math.max(0,i.a*S.uber/100-rcv(i.m)):(i.t=='vida'&&!S.lazer)||(i.t=='reserva'&&!S.res)||(i.t=='poss'&&!S.poss)?0:i.a;
+function calc(){let s=S.start,o={};MN.forEach(m=>{const its=S.items.filter(i=>i.m==m).sort((a,b)=>a.d-b.d||b.a-a.a);let b=s,mn=s,md=0,en=0,sa=0;
+its.forEach(i=>{const e=eff(i);b+=e;e>0?en+=e:sa+=e;if(b<mn){mn=b;md=i.d}});o[m]={s,b,mn,md,en,sa,its};s=b});return o}
+const col=b=>b>=S.min?'ok':b>=0?'wa':'bad';
+function render(){const C=calc(),m=MN[cur],c=C[m],mx=Math.max(1,...MN.map(x=>C[x].b));
+$('ov').innerHTML='<b>Saldo no fim de cada mês</b><div class="bars">'+MN.map((x,k)=>{const b=C[x].b;return `<div class="bc${k==cur?' on':''}" data-k="${k}"><span style="color:var(--${col(b)})">${R0(b)}</span><i style="height:${Math.max(4,Math.round(Math.max(b,0)/mx*70))}px;background:var(--${col(b)})"></i><span>${LS[k]}</span></div>`}).join('')+'</div><div class="mu" style="margin-top:8px">Verde: acima da reserva mínima · amarelo: abaixo · vermelho: negativo</div>';
+$('tb').innerHTML=MN.map((x,k)=>`<button data-k="${k}" class="${k==cur?'on':''}">${LS[k]}</button>`).join('');
+const k0=col(c.b),lab={ok:'No caminho',wa:'Atenção: abaixo da reserva mínima',bad:'Fecha no negativo'}[k0];
+const act=c.its.filter(i=>eff(i)!=0),dn=act.filter(i=>i.ok).length;
+$('sm').innerHTML=`<span class="mu">Saldo projetado no fim do mês</span><div class="big" style="color:var(--${k0})">${R(c.b)}</div><span class="pill" style="color:var(--${k0})">${lab}</span>
+<div class="r3"><div><span class="mu">Saldo inicial</span><b>${R(c.s)}</b></div><div><span class="mu">Entradas</span><b class="pos">${R(c.en)}</b></div><div><span class="mu">Saídas</span><b>${R(-c.sa)}</b></div></div>
+<div class="mu" style="margin-top:10px">Menor saldo do mês: <b style="color:var(--${col(c.mn)})">${R(c.mn)}</b>${c.md?' (dia '+c.md+')':''}</div>
+<div class="mu" style="margin-top:8px">${dn} de ${act.length} lançamentos concluídos</div><div class="bar"><i style="width:${act.length?dn/act.length*100:0}%"></i></div>`;
+const dn2=c.its.filter(i=>i.ok),pd=c.its.filter(i=>!i.ok),hoje=c.s+dn2.reduce((a,i)=>a+eff(i),0),sai=pd.reduce((a,i)=>a+Math.min(eff(i),0),0),ent=pd.filter(i=>i.t!='uber').reduce((a,i)=>a+Math.max(eff(i),0),0),ub=pd.filter(i=>i.t=='uber').reduce((a,i)=>a+Math.max(eff(i),0),0),nx2=MN[cur+1],adv=c.its.filter(i=>i.nx).reduce((a,i)=>a+eff(i),0),ini=nx2?-C[nx2].its.filter(i=>i.d<SAL[nx2]&&eff(i)<0).reduce((a,i)=>a+eff(i),0):0,rs2=S.prot=='adv'?adv:S.prot=='ini'?ini:0,liv=hoje+ent+sai-S.min-rs2,kh=liv>=100?'ok':liv>=0?'wa':'bad';
+$('hero').style.borderColor='var(--'+kh+')';
+$('hero').innerHTML=`<span class="mu">${NM[cur]}: quanto ainda posso gastar</span><div class="hb" style="color:var(--${kh})">${R(liv)}</div><div class="mu">${liv<0?'Faltam '+R(-liv)+' para manter a reserva mínima neste mês.':'Já descontados contas a pagar, lazer previsto, reserva mínima e o que está protegido para o mês seguinte.'}</div><div class="r3"><div><span class="mu">Saldo na conta</span><b>${R(hoje)}</b></div><div><span class="mu">Falta pagar</span><b>${R(-sai)}</b></div><div><span class="mu">Salário a receber</span><b class="pos">${R(ent)}</b></div></div><div class="mu" style="margin-top:8px">Reserva mínima: ${R(S.min)}${rs2?' · protegido para o mês seguinte: '+R(rs2):''}${ub?' · se o Uber previsto entrar ('+R(ub)+'): '+R(liv+ub):''}</div><div class="btns"><button id="hg" class="p">+ Registrar gasto</button><button id="hu">+ Uber recebido</button></div>`;
+$('hg').onclick=()=>openS(0,'avulso');$('hu').onclick=()=>openS(0,'urec');
+const px=c.its.filter(i=>i.t=='poss').reduce((a,i)=>a+i.a,0);if(!S.poss&&px)$('sm').innerHTML+=`<div class="mu" style="margin-top:8px">Compras possíveis desligadas: se acontecerem, o mês fica ${R(-px)} pior</div>`;
+$('ls').innerHTML=c.its.map(i=>{const e=eff(i);let sm=TG[i.t];if(i.t=='uber'&&S.uber<100)sm+=' · meta '+R(i.a*S.uber/100);if(e==0&&i.a!=0){if(i.t=='uber'&&i.m<MI){const realizado=rcv(i.m),meta=i.a*S.uber/100;sm+=realizado>=meta?' · meta atingida · realizado '+R(realizado):' · mês encerrado · realizado '+R(realizado)+' de '+R(meta)}else sm+=skp(i)?(i.sk?' · não aconteceu':' · não aconteceu (automático)'):i.t=='uber'?' · meta já atingida':' · desligado'}
+return `<div class="it${i.ok||skp(i)?' dn':''}" data-id="${i.id}"><input type="checkbox" ${i.ok?'checked':''}><span class="d">${String(i.d).padStart(2,'0')}</span><span class="n">${esc(i.n)}<small>${sm}</small></span><span class="v${e>0?' pos':''}">${e>0?'+ ':''}${R(Math.abs(e))}</span></div>`}).join('');
+$('up').textContent=S.uber+'%';$('ur').value=S.uber;$('lz').checked=S.lazer;$('rs').checked=S.res;$('ps').checked=S.poss;if(document.activeElement!=$('s0'))$('s0').value=S.start;if(document.activeElement!=$('mn'))$('mn').value=S.min;$('pt').value=S.prot}
+function openS(id,t0){E=id?S.items.find(x=>x.id==id):{id:0,m:MN[cur],d:MN[cur]==MI?NOW.getDate():1,n:t0=='avulso'?'Gasto avulso':t0=='urec'?'Uber recebido':'',a:0,t:t0||'fixa'};$('fn').value=E.n;$('ft').value=E.t;$('fa').value=Math.abs(E.a);$('fd').value=E.d;$('fx').style.display=id?'':'none';$('fk').style.display=id?'':'none';$('fk').textContent=E.sk?'Restaurar':'Não aconteceu';$('sh').classList.add('on');if(t0)setTimeout(()=>$('fa').focus(),60)}
+const closeS=()=>$('sh').classList.remove('on');
+$('fo').onclick=()=>{const t=$('ft').value,a=Math.abs(parseFloat($('fa').value)||0)*(t=='in'||t=='uber'||t=='urec'?1:-1),d=Math.min(31,Math.max(1,parseInt($('fd').value)||1)),n=$('fn').value||'Sem nome';
+const nx=t=='in'&&/adiantamento/i.test(n);if(E.id)Object.assign(E,{n,d,a,t,nx});else S.items.push({id:Date.now(),m:E.m,d,n,a,t,nx,ok:t=='avulso'||t=='urec'});closeS();save();render()};
+$('fx').onclick=()=>{S.items=S.items.filter(x=>x.id!=E.id);closeS();save();render()};
+$('fk').onclick=()=>{E.sk=!E.sk;if(E.sk)E.ok=false;closeS();save();render()};$('fc').onclick=closeS;$('sh').onclick=e=>{if(e.target==$('sh'))closeS()};$('add').onclick=()=>openS(0);
+$('ls').onclick=e=>{const r=e.target.closest('.it');if(!r)return;const i=S.items.find(x=>x.id==r.dataset.id);if(e.target.type=='checkbox'){i.ok=e.target.checked;if(i.ok)i.sk=false;save();render()}else openS(i.id)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&!e.target.closest('#ls')){cur=+b.dataset.k;render()}});
+$('ur').oninput=e=>{S.uber=+e.target.value;save();render()};
+$('lz').onchange=e=>{S.lazer=e.target.checked;save();render()};$('rs').onchange=e=>{S.res=e.target.checked;save();render()};$('ps').onchange=e=>{S.poss=e.target.checked;save();render()};
+$('s0').oninput=e=>{S.start=parseFloat(e.target.value)||0;save();render()};$('mn').oninput=e=>{S.min=parseFloat(e.target.value)||0;save();render()};$('pt').onchange=e=>{S.prot=e.target.value;save();render()};
+$('rst').onclick=()=>{if(rc++){S={start:2700,uber:100,lazer:true,res:true,poss:false,min:1000,items:seed()};fix();rc=0;$('rst').textContent='Restaurar plano original';save();render()}else{$('rst').textContent='Toque de novo para confirmar';setTimeout(()=>{rc=0;$('rst').textContent='Restaurar plano original'},4000)}};
+$('bc').onclick=async()=>{const t=JSON.stringify({v:'mf-backup-v2',em:new Date().toISOString(),S});$('bk').value=t;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){}
+if(!ok){try{$('bk').focus();$('bk').setSelectionRange(0,t.length);ok=document.execCommand('copy')}catch(e){}}
+$('bm').textContent=ok?'Backup copiado. Cole no app Notas ou envie para você por e-mail.':'Não consegui copiar sozinho: o texto está na caixa acima. Segure o dedo sobre ele, escolha Selecionar tudo e depois Copiar.'};
+$('br').onclick=()=>{try{const o=JSON.parse($('bk').value.trim()),s=o.S||o;if(!s||!Array.isArray(s.items)||typeof s.start!='number'||!s.items.every(i=>MN.includes(i.m)&&typeof i.a=='number'))throw 0;S=Object.assign({uber:100,lazer:true,res:true,poss:false,min:1000},s);fix();save();render();$('bm').textContent='Backup restaurado.'}catch(e){$('bm').textContent='Texto inválido. Cole o backup completo na caixa acima e tente de novo.'}};
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.warn('Não foi possível ativar o modo offline:', err));
+  });
+}
+</script>
+</body></html>

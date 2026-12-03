@@ -1,0 +1,29 @@
+MINHAS FINANÇAS — PACOTE PWA
+================================
+
+Conteúdo:
+- index.html: aplicativo original adaptado para instalação como PWA.
+- manifest.webmanifest: identificação e configurações do app.
+- sw.js: cache dos arquivos essenciais para abertura offline.
+- icons/: ícones do aplicativo.
+
+PRIVACIDADE:
+O backup pessoal NÃO está incluído neste pacote. Não publique o texto do backup,
+nem o coloque no repositório do GitHub. O aplicativo usa localStorage no navegador
+do aparelho; os dados ficam no navegador/origem em que forem cadastrados.
+
+PUBLICAÇÃO GRATUITA NO GITHUB PAGES:
+1. Crie um repositório no GitHub. Pode ser público; este pacote não contém seus dados.
+2. Envie TODOS os arquivos e a pasta icons para a raiz do repositório.
+3. Em Settings > Pages, escolha Deploy from a branch, selecione main e /(root), e salve.
+4. Aguarde a publicação e abra o endereço HTTPS gerado no Safari do iPhone.
+5. No aplicativo, use Backup > Restaurar do texto e cole seu backup pessoal.
+6. No Safari: Compartilhar > Adicionar à Tela de Início.
+
+IMPORTANTE SOBRE DADOS:
+- O localStorage é específico do navegador e do endereço do site.
+- Depois de publicar, importe o backup uma única vez no novo endereço.
+- Não limpe os dados do site nem apague os dados do Safari sem antes gerar um backup.
+- O modo offline começa a funcionar após a primeira abertura com internet.
+- Se atualizar os arquivos do site no futuro, o cache pode levar uma nova abertura
+  para atualizar; gere backup antes de atualizações importantes.
